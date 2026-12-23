@@ -9,6 +9,6 @@ import Foundation
 protocol ScheduleViewControllerDelegate: AnyObject {
     func scheduleViewController(
         _ controller: ScheduleViewController,
-        didSelect schedule: Set<WeekDay>
+        didSelect schedule: Set<Weekday>
     )
 }

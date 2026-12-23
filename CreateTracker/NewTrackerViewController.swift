@@ -11,7 +11,7 @@ final class NewTrackerViewController: UIViewController {
     weak var creationDelegate: TrackerCreationDelegate?
 
     private var selectedCategoryTitle: String = "Важное"
-    private var selectedSchedule: Set<WeekDay> = []
+    private var selectedSchedule: Set<Weekday> = []
     private let maxTitleLength = 38
     private var optionsTableTopConstraint: NSLayoutConstraint?
 
@@ -49,7 +49,9 @@ final class NewTrackerViewController: UIViewController {
         tableView.layer.cornerRadius = 16
         tableView.clipsToBounds = true
         tableView.isScrollEnabled = false
-        tableView.separatorInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
+        tableView.separatorStyle = .none
+        tableView.sectionFooterHeight = 0
+        tableView.tableFooterView = UIView(frame: .zero)
         tableView.rowHeight = 75
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.dataSource = self
@@ -107,7 +109,8 @@ final class NewTrackerViewController: UIViewController {
     private func setupView() {
         view.backgroundColor = .systemBackground
         title = "Новая привычка"
-
+        navigationItem.hidesBackButton = true
+        optionsTableView.tableFooterView = UIView(frame: .zero)
         view.addSubview(titleTextField)
         view.addSubview(errorLabel)
         view.addSubview(optionsTableView)
@@ -166,23 +169,18 @@ final class NewTrackerViewController: UIViewController {
         }
     }
 
-    private func scheduleDescription(for schedule: Set<WeekDay>) -> String? {
+    private func scheduleDescription(for schedule: Set<Weekday>) -> String? {
         guard !schedule.isEmpty else { return nil }
-        if schedule.count == 7 {
+        if schedule.count == Weekday.allCases.count {
             return "Каждый день"
         }
 
-        let order: [(WeekDay, String)] = [
-            (.monday, "Пн"),
-            (.tuesday, "Вт"),
-            (.wednesday, "Ср"),
-            (.thursday, "Чт"),
-            (.friday, "Пт"),
-            (.saturday, "Сб"),
-            (.sunday, "Вс")
-        ]
-        return order.compactMap { schedule.contains($0.0) ? $0.1 : nil }.joined(separator: ", ")
+        return Weekday.allCases
+            .filter { schedule.contains($0) }
+            .map(\.shortTitle)
+            .joined(separator: ", ")
     }
+
 
     // MARK: - Actions
     @objc private func dismissKeyboard() {
@@ -254,17 +252,20 @@ extension NewTrackerViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         2
     }
-
+    
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "OptionCell", for: indexPath)
         cell.backgroundColor = .systemGray6
         cell.accessoryType = .disclosureIndicator
         cell.selectionStyle = .none
-
+        
+        // Удаляем старый кастомный разделитель при переиспользовании ячейки
+        cell.contentView.subviews.filter { $0.tag == 999 }.forEach { $0.removeFromSuperview() }
+        
         var content = cell.defaultContentConfiguration()
         content.textProperties.font = .systemFont(ofSize: 17)
         content.textProperties.color = .label
-
+        
         if indexPath.row == 0 {
             content.text = "Категория"
             content.secondaryText = nil
@@ -274,19 +275,40 @@ extension NewTrackerViewController: UITableViewDataSource {
             content.secondaryTextProperties.font = .systemFont(ofSize: 17)
             content.secondaryTextProperties.color = .secondaryLabel
         }
-
+        
         cell.contentConfiguration = content
+        
+        // Рисуем разделитель только после первой строки ("Категория")
+        if indexPath.row == 0 {
+            let separator = UIView()
+            separator.tag = 999
+            separator.backgroundColor = .separator
+            separator.translatesAutoresizingMaskIntoConstraints = false
+            cell.contentView.addSubview(separator)
+            
+            NSLayoutConstraint.activate([
+                separator.leadingAnchor.constraint(equalTo: cell.contentView.leadingAnchor, constant: 16),
+                separator.trailingAnchor.constraint(equalTo: cell.contentView.trailingAnchor, constant: -16),
+                separator.bottomAnchor.constraint(equalTo: cell.contentView.bottomAnchor),
+                separator.heightAnchor.constraint(equalToConstant: 0.5)
+            ])
+        }
+        
         return cell
     }
 }
-
 // MARK: - UITableViewDelegate
 extension NewTrackerViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        view.endEditing(true)
-        if indexPath.row == 0 {
-            return
-        } else {
+        tableView.deselectRow(at: indexPath, animated: true)
+        if indexPath.row == 1 {
+            navigationItem.backBarButtonItem = UIBarButtonItem(
+                title: "",
+                style: .plain,
+                target: nil,
+                action: nil
+            )
+
             let scheduleVC = ScheduleViewController(selectedDays: selectedSchedule)
             scheduleVC.delegate = self
             navigationController?.pushViewController(scheduleVC, animated: true)
@@ -298,7 +320,7 @@ extension NewTrackerViewController: UITableViewDelegate {
 extension NewTrackerViewController: ScheduleViewControllerDelegate {
     func scheduleViewController(
         _ controller: ScheduleViewController,
-        didSelect schedule: Set<WeekDay>
+        didSelect schedule: Set<Weekday>
     ) {
         selectedSchedule = schedule
         optionsTableView.reloadRows(at: [IndexPath(row: 1, section: 0)], with: .none)

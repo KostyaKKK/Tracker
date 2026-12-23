@@ -10,6 +10,6 @@ struct NewTrackerDraft {
     let title: String
     let color: UIColor
     let emoji: String
-    let schedule: Set<WeekDay>
+    let schedule: Set<Weekday>
     let categoryTitle: String
 }
