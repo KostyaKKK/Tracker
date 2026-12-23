@@ -145,15 +145,12 @@ final class NewIrregularEventViewController: UIViewController {
     @objc private func dismissKeyboard() {
         view.endEditing(true)
     }
-
     @objc private func textFieldDidChange() {
         updateCreateButtonState()
     }
-
     @objc private func cancelButtonTapped() {
         creationDelegate?.trackerCreationDidCancel()
     }
-
     @objc private func createButtonTapped() {
         let trimmedTitle = titleTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         guard !trimmedTitle.isEmpty else { return }
@@ -165,7 +162,6 @@ final class NewIrregularEventViewController: UIViewController {
             emoji: "⚡️",
             schedule: []
         )
-
         creationDelegate?.trackerCreationDidCreate(tracker, categoryTitle: defaultCategoryTitle)
     }
 }
@@ -175,7 +171,6 @@ extension NewIrregularEventViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         1
     }
-
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "CategoryCell", for: indexPath)
         cell.backgroundColor = .systemGray6
