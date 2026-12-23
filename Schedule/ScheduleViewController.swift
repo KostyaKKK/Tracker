@@ -10,17 +10,15 @@ final class ScheduleViewController: UIViewController {
 
     weak var delegate: ScheduleViewControllerDelegate?
 
-    private let orderedDays: [WeekDay] = [
-        .monday,
-        .tuesday,
-        .wednesday,
-        .thursday,
-        .friday,
-        .saturday,
-        .sunday
-    ]
+    private var selectedDays: Set<Weekday>
 
-    private var selectedDays: Set<WeekDay>
+    // MARK: - Constants
+    private enum Layout {
+        static let separatorTag = 999
+        static let rowHeight: CGFloat = 75
+        static let horizontalInset: CGFloat = 16
+        static let separatorHeight: CGFloat = 0.5
+    }
 
     // MARK: - UI Elements
     private lazy var tableView: UITableView = {
@@ -29,8 +27,13 @@ final class ScheduleViewController: UIViewController {
         tableView.layer.cornerRadius = 16
         tableView.clipsToBounds = true
         tableView.isScrollEnabled = false
-        tableView.rowHeight = 75
-        tableView.separatorInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
+        tableView.rowHeight = Layout.rowHeight
+        tableView.separatorStyle = .none
+        tableView.sectionHeaderTopPadding = 0
+        tableView.sectionHeaderHeight = 0
+        tableView.sectionFooterHeight = 0
+        tableView.tableHeaderView = UIView(frame: CGRect(x: 0, y: 0, width: 0, height: CGFloat.leastNormalMagnitude))
+        tableView.tableFooterView = UIView(frame: .zero)
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.dataSource = self
         tableView.delegate = self
@@ -51,7 +54,7 @@ final class ScheduleViewController: UIViewController {
     }()
 
     // MARK: - Init
-    init(selectedDays: Set<WeekDay>) {
+    init(selectedDays: Set<Weekday>) {
         self.selectedDays = selectedDays
         super.init(nibName: nil, bundle: nil)
     }
@@ -67,17 +70,29 @@ final class ScheduleViewController: UIViewController {
         setupConstraints()
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        hideBackButton()
+    }
+
     // MARK: - Setup
     private func setupView() {
         view.backgroundColor = .systemBackground
         title = "Расписание"
+        hideBackButton()
 
         view.addSubview(tableView)
         view.addSubview(doneButton)
     }
 
+    private func hideBackButton() {
+        navigationItem.hidesBackButton = true
+        navigationItem.setHidesBackButton(true, animated: false)
+        navigationItem.leftBarButtonItem = nil
+    }
+
     private func setupConstraints() {
-        let tableHeight = CGFloat(orderedDays.count) * 75
+        let tableHeight = CGFloat(Weekday.allCases.count) * Layout.rowHeight
 
         NSLayoutConstraint.activate([
             tableView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16),
@@ -92,23 +107,12 @@ final class ScheduleViewController: UIViewController {
         ])
     }
 
-    private func title(for day: WeekDay) -> String {
-        switch day {
-        case .monday: return "Понедельник"
-        case .tuesday: return "Вторник"
-        case .wednesday: return "Среда"
-        case .thursday: return "Четверг"
-        case .friday: return "Пятница"
-        case .saturday: return "Суббота"
-        case .sunday: return "Воскресенье"
-        }
-    }
-
     // MARK: - Actions
     @objc private func switchValueChanged(_ sender: UISwitch) {
+        let days = Weekday.allCases
         let dayIndex = sender.tag
-        guard orderedDays.indices.contains(dayIndex) else { return }
-        let day = orderedDays[dayIndex]
+        guard days.indices.contains(dayIndex) else { return }
+        let day = days[dayIndex]
 
         if sender.isOn {
             selectedDays.insert(day)
@@ -126,18 +130,22 @@ final class ScheduleViewController: UIViewController {
 // MARK: - UITableViewDataSource
 extension ScheduleViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        orderedDays.count
+        Weekday.allCases.count
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "ScheduleCell", for: indexPath)
-        let day = orderedDays[indexPath.row]
+        let days = Weekday.allCases
+        let day = days[indexPath.row]
 
         cell.backgroundColor = .systemGray6
         cell.selectionStyle = .none
+        cell.contentView.subviews
+            .filter { $0.tag == Layout.separatorTag }
+            .forEach { $0.removeFromSuperview() }
 
         var content = cell.defaultContentConfiguration()
-        content.text = title(for: day)
+        content.text = day.fullTitle
         content.textProperties.font = .systemFont(ofSize: 17)
         content.textProperties.color = .label
         cell.contentConfiguration = content
@@ -148,6 +156,21 @@ extension ScheduleViewController: UITableViewDataSource {
         toggle.isOn = selectedDays.contains(day)
         toggle.addTarget(self, action: #selector(switchValueChanged(_:)), for: .valueChanged)
         cell.accessoryView = toggle
+
+        if indexPath.row < days.count - 1 {
+            let separator = UIView()
+            separator.tag = Layout.separatorTag
+            separator.backgroundColor = .separator
+            separator.translatesAutoresizingMaskIntoConstraints = false
+            cell.contentView.addSubview(separator)
+
+            NSLayoutConstraint.activate([
+                separator.leadingAnchor.constraint(equalTo: cell.contentView.leadingAnchor, constant: Layout.horizontalInset),
+                separator.trailingAnchor.constraint(equalTo: cell.contentView.trailingAnchor, constant: -Layout.horizontalInset),
+                separator.bottomAnchor.constraint(equalTo: cell.contentView.bottomAnchor),
+                separator.heightAnchor.constraint(equalToConstant: Layout.separatorHeight)
+            ])
+        }
 
         return cell
     }

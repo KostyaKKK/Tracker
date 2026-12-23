@@ -34,6 +34,9 @@ final class NewIrregularEventViewController: UIViewController {
         tableView.layer.cornerRadius = 16
         tableView.clipsToBounds = true
         tableView.isScrollEnabled = false
+        tableView.separatorStyle = .none
+        tableView.sectionFooterHeight = 0
+        tableView.tableFooterView = UIView(frame: .zero)
         tableView.rowHeight = 75
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.dataSource = self
@@ -86,6 +89,12 @@ final class NewIrregularEventViewController: UIViewController {
         titleTextField.addTarget(self, action: #selector(textFieldDidChange), for: .editingChanged)
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        navigationItem.setHidesBackButton(true, animated: false)
+        navigationItem.leftBarButtonItem = nil
+    }
+
     // MARK: - Setup
     private func setupView() {
         view.backgroundColor = .systemBackground
@@ -94,6 +103,10 @@ final class NewIrregularEventViewController: UIViewController {
         view.addSubview(titleTextField)
         view.addSubview(optionsTableView)
         view.addSubview(buttonsStackView)
+
+        navigationItem.hidesBackButton = true
+        navigationItem.setHidesBackButton(true, animated: false)
+        navigationItem.leftBarButtonItem = nil
     }
 
     private func setupConstraints() {

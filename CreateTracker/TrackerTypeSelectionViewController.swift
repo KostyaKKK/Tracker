@@ -60,11 +60,17 @@ final class TrackerTypeSelectionViewController: UIViewController {
 
     @objc private func habitButtonTapped() {
         let habitVC = NewTrackerViewController()
+        let backItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
+        navigationItem.backBarButtonItem = backItem
+        
         habitVC.creationDelegate = creationDelegate
         navigationController?.pushViewController(habitVC, animated: true)
     }
 
     @objc private func irregularEventButtonTapped() {
+        let backItem = UIBarButtonItem(title: "", style: .plain, target: nil, action: nil)
+        navigationItem.backBarButtonItem = backItem
+        
         let eventVC = NewIrregularEventViewController()
         eventVC.creationDelegate = creationDelegate
         navigationController?.pushViewController(eventVC, animated: true)

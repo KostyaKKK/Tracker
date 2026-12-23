@@ -213,7 +213,7 @@ final class TrackersViewController: UIViewController {
     private func reloadVisibleCategories() {
         let calendar = Calendar.current
         let weekdayRaw = calendar.component(.weekday, from: currentDate)
-        let currentWeekDay = WeekDay(rawValue: weekdayRaw)
+        let currentWeekday = Weekday(rawValue: weekdayRaw)
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
 
         visibleCategories = categories.compactMap { category in
@@ -222,8 +222,8 @@ final class TrackersViewController: UIViewController {
                 if tracker.schedule.isEmpty {
                     let isCompletedEver = completedTrackers.contains { $0.trackerID == tracker.id }
                     matchesSchedule = !isCompletedEver
-                } else if let currentWeekDay {
-                    matchesSchedule = tracker.schedule.contains(currentWeekDay)
+                } else if let currentWeekday {
+                    matchesSchedule = tracker.schedule.contains(currentWeekday)
                 } else {
                     matchesSchedule = false
                 }

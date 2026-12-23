@@ -15,7 +15,7 @@
 		FFD62E6430D83017002E7CB3 /* TrackerRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD62E6330D82E89002E7CB3 /* TrackerRecord.swift */; };
 		FFD62E6530D8301C002E7CB3 /* TrackerCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD62E6230D82E77002E7CB3 /* TrackerCategory.swift */; };
 		FFD62E6630D83021002E7CB3 /* Tracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD62E6130D82E63002E7CB3 /* Tracker.swift */; };
-		FFD62E6730D83026002E7CB3 /* WeekDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD62E6030D82E3C002E7CB3 /* WeekDay.swift */; };
+		FFD62E6730D83026002E7CB3 /* Weekday.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD62E6030D82E3C002E7CB3 /* Weekday.swift */; };
 		FFD62E6930DA9530002E7CB3 /* TrackerCategoryHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD62E6830DA952E002E7CB3 /* TrackerCategoryHeaderView.swift */; };
 		FFD62E6B30DA9607002E7CB3 /* TrackerCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD62E6A30DA9606002E7CB3 /* TrackerCollectionViewCell.swift */; };
 		FFD62E6F30DA9794002E7CB3 /* NewTrackerViewControllerDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD62E6D30DA9756002E7CB3 /* NewTrackerViewControllerDelegate.swift */; };
@@ -55,7 +55,7 @@
 		FF24CC0C30C6EB9A00145B3B /* StatisticsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewController.swift; sourceTree = "<group>"; };
 		FF24CC1030C6F12300145B3B /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		FF24CC1230C6F21600145B3B /* UIColor+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Hex.swift"; sourceTree = "<group>"; };
-		FFD62E6030D82E3C002E7CB3 /* WeekDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekDay.swift; sourceTree = "<group>"; };
+		FFD62E6030D82E3C002E7CB3 /* Weekday.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Weekday.swift; sourceTree = "<group>"; };
 		FFD62E6130D82E63002E7CB3 /* Tracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tracker.swift; sourceTree = "<group>"; };
 		FFD62E6230D82E77002E7CB3 /* TrackerCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerCategory.swift; sourceTree = "<group>"; };
 		FFD62E6330D82E89002E7CB3 /* TrackerRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerRecord.swift; sourceTree = "<group>"; };
@@ -180,7 +180,7 @@
 				FFD62E6330D82E89002E7CB3 /* TrackerRecord.swift */,
 				FFD62E6230D82E77002E7CB3 /* TrackerCategory.swift */,
 				FFD62E6130D82E63002E7CB3 /* Tracker.swift */,
-				FFD62E6030D82E3C002E7CB3 /* WeekDay.swift */,
+				FFD62E6030D82E3C002E7CB3 /* Weekday.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -367,7 +367,7 @@
 				FFD62E6B30DA9607002E7CB3 /* TrackerCollectionViewCell.swift in Sources */,
 				FFD62E8130DAA17A002E7CB3 /* NewIrregularEventViewController.swift in Sources */,
 				FFD62E6430D83017002E7CB3 /* TrackerRecord.swift in Sources */,
-				FFD62E6730D83026002E7CB3 /* WeekDay.swift in Sources */,
+				FFD62E6730D83026002E7CB3 /* Weekday.swift in Sources */,
 				FFD62E6530D8301C002E7CB3 /* TrackerCategory.swift in Sources */,
 				FF24CC0830C6EB5F00145B3B /* TabBarController.swift in Sources */,
 				FF24CC0B30C6EB9000145B3B /* TrackersViewController.swift in Sources */,

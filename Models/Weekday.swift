@@ -1,19 +1,19 @@
 //
-//  WeekDay.swift
+//  Weekday.swift
 //  Tracker
 //
 //  Created by Константин Кащеев on 20.12.2026.
 //
 import Foundation
 
-enum WeekDay: Int, CaseIterable, Hashable {
-    case sunday = 1
+enum Weekday: Int, CaseIterable {
     case monday = 2
-    case tuesday = 3
-    case wednesday = 4
-    case thursday = 5
-    case friday = 6
-    case saturday = 7
+    case tuesday
+    case wednesday
+    case thursday
+    case friday
+    case saturday
+    case sunday = 1
 
     var fullTitle: String {
         switch self {
@@ -37,9 +37,5 @@ enum WeekDay: Int, CaseIterable, Hashable {
         case .saturday: return "Сб"
         case .sunday: return "Вс"
         }
-    }
-
-    static var orderedMondayFirst: [WeekDay] {
-        [.monday, .tuesday, .wednesday, .thursday, .friday, .saturday, .sunday]
     }
 }
